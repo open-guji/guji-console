@@ -14,7 +14,10 @@ import cv2
 import numpy as np
 import pytest
 
-from open_guji_cv.clustering import glyph_selfcheck as G
+try:   # manager 12-08 起自带；旧 manager 退回 cv 那份
+    from guji_manager.clustering import glyph_selfcheck as G
+except ImportError:
+    from open_guji_cv.clustering import glyph_selfcheck as G
 from open_guji_cv.clustering.glyph_db import GlyphDB
 
 
