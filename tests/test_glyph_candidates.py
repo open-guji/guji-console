@@ -47,6 +47,12 @@ def env(tmp_path, monkeypatch):
         ex = [{"instance_id": f"v2:vol01:9:1:{i}", "provenance": "human" if i == 3 else "align",
                "duplicate": i == 4} for i in range(1, 5)] if ch == "河" else []
         return {"char": ch, "exemplars": ex}
+    # manager 12-08 起自带 glyph_ledger（控制台门面指向它）；旧 manager 仍走 cv 那份。两边都打补丁。
+    try:
+        import guji_manager.clustering.glyph_ledger  # noqa: F401
+        monkeypatch.setattr("guji_manager.clustering.glyph_ledger.char_detail", fake_detail)
+    except ImportError:
+        pass
     monkeypatch.setattr("open_guji_cv.clustering.glyph_ledger.char_detail", fake_detail)
     return gc, fb, tmp_path
 
